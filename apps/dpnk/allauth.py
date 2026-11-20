@@ -1,6 +1,8 @@
 from urllib.parse import urlparse
 
 from django.conf import settings
+from django.core.mail import EmailMultiAlternatives
+from django.template import Context, Template
 from django.utils.http import urlencode
 from django.utils.translation import gettext_lazy as _
 
@@ -8,12 +10,20 @@ from allauth.account.adapter import DefaultAccountAdapter
 from allauth.account.models import EmailAddress
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from allauth.account.utils import user_pk_to_url_str
+from dbtemplates.models import Template as DbTemplate
 from dj_rest_auth.serializers import PasswordResetSerializer
 
 from dpnk.models import Campaign
 
 
 class AccountAdapter(DefaultAccountAdapter):
+    def get_current_site_class(self, rtwbb_app_base_url):
+        class CurrentSite:
+            name = _("Do práce na kole")
+            domain = urlparse(rtwbb_app_base_url).netloc
+
+        return CurrentSite
+
     def get_email_confirmation_url(self, request, emailconfirmation):
         if hasattr(settings, "ACCOUNT_EMAIL_CONFIRMATION_URL"):
             key = emailconfirmation.key
@@ -25,13 +35,8 @@ class AccountAdapter(DefaultAccountAdapter):
     def render_mail(self, template_prefix, email, context, headers=None):
         rtwbb_app_base_url = getattr(settings, "RTWBB_FRONTEND_APP_BASE_URL")
         if rtwbb_app_base_url:
-
-            class CurrentSite:
-                name = _("Do práce na kole")
-                domain = urlparse(rtwbb_app_base_url).netloc
-
             # Override context current site
-            context["current_site"] = CurrentSite
+            context["current_site"] = self.get_current_site_class(rtwbb_app_base_url)
         campaign = Campaign.objects.get(slug=self.request.subdomain)
         context["email"] = email
         context["campaign"] = campaign
@@ -51,6 +56,52 @@ class AccountAdapter(DefaultAccountAdapter):
         if rtwbb_app_base_url:
             return f"[{urlparse(rtwbb_app_base_url).netloc}] {subject}"
         return super().format_email_subject(subject)
+
+    def send_mail(self, template_prefix, email, context):
+        lang = self.request.LANGUAGE_CODE
+        context["email"] = email
+        rtwbb_app_base_url = getattr(settings, "RTWBB_FRONTEND_APP_BASE_URL")
+        if rtwbb_app_base_url:
+            # Override context current site
+            context["current_site"] = self.get_current_site_class(rtwbb_app_base_url)
+
+        if template_prefix in (
+            "account/email/email_confirmation_signup",
+            "account/email/email_confirmation",
+        ):
+            template_body = "email_confirmation_message"
+            template_subject = "email_confirmation_subject"
+        elif template_prefix in ("account/email/password_reset_key",):
+            template_body = "password_reset_key_message"
+            template_subject = "email_confirmation_subject"
+        else:
+            return super().send_mail(template_prefix, email, context)
+
+        template_txt_body = DbTemplate.objects.get(
+            name=f"account/email/{template_body}.txt",
+            language=lang,
+        )
+        template_html_body = DbTemplate.objects.get(
+            name=f"account/email/{template_body}.html",
+            language=lang,
+        )
+        template_txt_subject = DbTemplate.objects.get(
+            name=f"account/email/{template_subject}.txt",
+            language=lang,
+        )
+        django_context = Context(context)
+        html_body = Template(template_html_body.content).render(django_context)
+        txt_body = Template(template_txt_body.content).render(django_context)
+        txt_subject = Template(template_txt_subject.content).render(django_context)
+
+        message = EmailMultiAlternatives(
+            subject=txt_subject,
+            body=txt_body,
+            from_email=self.request.campaign.campaign_type.contact_email,
+            to=[email],
+        )
+        message.attach_alternative(html_body, "text/html")
+        sent = message.send()
 
 
 class UserPasswordResetSerializer(PasswordResetSerializer):
