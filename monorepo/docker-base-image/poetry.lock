@@ -1719,18 +1719,22 @@ django = ">=5.0"
 
 [[package]]
 name = "django-dbtemplates"
-version = "4.0"
+version = "0.0.0"
 description = "Template loader for templates stored in the database"
 optional = false
-python-versions = ">=3.7"
+python-versions = ">=3.8"
 groups = ["main"]
-files = [
-    {file = "django-dbtemplates-4.0.tar.gz", hash = "sha256:e6fa3d47824183731071339a589ec1e8910ee6eef5ddad89239008a36e3c5d43"},
-    {file = "django_dbtemplates-4.0-py3-none-any.whl", hash = "sha256:a6ca7a921841a1cc411dadc7e10b61299bc4c0534b2a0ae53365e8494573bc93"},
-]
+files = []
+develop = false
 
 [package.dependencies]
 django-appconf = ">=0.4"
+
+[package.source]
+type = "git"
+url = "https://github.com/auto-mat/django-dbtemplates.git"
+reference = "automat-custom-changes"
+resolved_reference = "160ed8421c2ab538cca820110287d29d1179eecc"
 
 [[package]]
 name = "django-debug-toolbar"
@@ -2085,18 +2089,6 @@ python-versions = "*"
 groups = ["main"]
 files = [
     {file = "django-isnull-list-filter-0.3.2.tar.gz", hash = "sha256:44414d3ae7c694e9f20c5741a9931c105a9544371b68c6991a1e73b835e8cca8"},
-]
-
-[[package]]
-name = "django-json-widget"
-version = "2.2.0"
-description = "Django json widget is an alternative widget that makes it easy to edit the jsonfield field of django."
-optional = false
-python-versions = "*"
-groups = ["main"]
-files = [
-    {file = "django_json_widget-2.2.0-py2.py3-none-any.whl", hash = "sha256:0e8f54c1a18c3ac33720c2fd3a3a884fc5b881a87cc34c57f21a9beef5f42035"},
-    {file = "django_json_widget-2.2.0.tar.gz", hash = "sha256:2a98dd61264854de39870807d1f6a8cef20e483b7f387f20d65852ca33a7cf74"},
 ]
 
 [[package]]
@@ -7672,4 +7664,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "0be434604b4fb2b2f7362102ef03623e1cf7a3e4ce7afa72d836b1e5cef7e885"
+content-hash = "0ca0890ce3705d96ec4dee18de749f8b0d250a74eb638ec156acf4319ae354f7"
