@@ -156,6 +156,7 @@ STATIC_URL = os.environ.get("DPNK_STATIC_URL", "/static/")
 EMAIL_BACKEND = os.environ.get(
     "DPNK_EMAIL_BACKEND", "djcelery_email.backends.CeleryEmailBackend"
 )
+CELERY_EMAIL_BACKEND = "email_log.backends.EmailBackend"
 
 AWS_ACCESS_KEY_ID = os.environ.get("DPNK_AWS_ACCESS_KEY_ID")
 AWS_SECRET_ACCESS_KEY = os.environ.get("DPNK_AWS_SECRET_ACCESS_KEY")
@@ -187,7 +188,9 @@ if AWS_ACCESS_KEY_ID:
         },
     }
     THUMBNAIL_DEFAULT_STORAGE = "storages.backends.s3boto.S3BotoStorage"
-    EMAIL_BACKEND = os.environ.get("DPNK_CELERY_EMAIL_BACKEND", "django_ses.SESBackend")
+    EMAIL_BACKEND = os.environ.get("DPNK_EMAIL_BACKEND", "djcelery_email.backends.CeleryEmailBackend")
+    CELERY_EMAIL_BACKEND = os.environ.get("DPNK_CELERY_EMAIL_BACKEND", "email_log.backends.EmailBackend")
+    EMAIL_LOG_BACKEND = "django_ses.SESBackend"
     AWS_SES_REGION_NAME = "eu-west-1"
     AWS_SES_REGION_ENDPOINT = "email.eu-west-1.amazonaws.com"
 
@@ -406,6 +409,7 @@ INSTALLED_APPS = [
     "adminactions",
     "massadmin",
     "advanced_filters",
+    "email_log",
     "djcelery_email",
     "django_celery_beat",
     "dj_fiobank_payments",
