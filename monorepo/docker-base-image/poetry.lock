@@ -1849,6 +1849,26 @@ files = [
 six = "*"
 
 [[package]]
+name = "django-email-log"
+version = "1.5.0"
+description = "Django email backend that logs all emails"
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "django_email_log-1.5.0-py3-none-any.whl", hash = "sha256:c5e39861bbb883085dd96db57e9021830ed3fab9382b2c8e5faa283930866c4d"},
+    {file = "django_email_log-1.5.0.tar.gz", hash = "sha256:b1d1f95bbd6b1c1cdb522fd769e418feca90b9589359edae499bac48ebc63468"},
+]
+
+[package.dependencies]
+Django = ">=2.2.0"
+
+[package.extras]
+build = ["build", "twine"]
+docs = ["Sphinx"]
+test = ["coverage", "django-anymail", "pytest", "pytest-cov", "pytest-django", "tox"]
+
+[[package]]
 name = "django-etc"
 version = "1.4.0"
 description = "Tiny stuff for Django that won't fit into separate apps."
@@ -7664,4 +7684,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "0ca0890ce3705d96ec4dee18de749f8b0d250a74eb638ec156acf4319ae354f7"
+content-hash = "642363dfab26f0a307d42ef42b18672e441015212d42c7dcac3dc1b8a94c6482"

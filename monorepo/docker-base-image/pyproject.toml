@@ -142,6 +142,7 @@ bootstrap4 = "^0.1.0"
 pymemcache = "^4.0.0"
 stravalib = "1.7"
 django-dbtemplates = {git = "https://github.com/auto-mat/django-dbtemplates.git", rev = "automat-custom-changes"}
+django-email-log = "^1.5.0"
 
 [tool.poetry.group.dev.dependencies]
 coverage = "*"
