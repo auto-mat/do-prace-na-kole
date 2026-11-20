@@ -426,6 +426,7 @@ INSTALLED_APPS = [
     "notifications",
     "drf_yasg",
     "django_json_widget",
+    "email_log",
 ]
 
 DBTEMPLATES_USE_REVERSION = True
