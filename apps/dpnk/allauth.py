@@ -24,15 +24,7 @@ class AccountAdapter(DefaultAccountAdapter):
 
         return CurrentSite
 
-    def get_email_confirmation_url(self, request, emailconfirmation):
-        if hasattr(settings, "ACCOUNT_EMAIL_CONFIRMATION_URL"):
-            key = emailconfirmation.key
-            email = emailconfirmation.email_address.email
-            return f"{settings.ACCOUNT_EMAIL_CONFIRMATION_URL}?{urlencode({'key': key, 'email': email})}"
-        else:
-            return super().get_email_confirmation_url(request, emailconfirmation)
-
-    def render_mail(self, template_prefix, email, context, headers=None):
+    def get_email_context(self, context, email):
         rtwbb_app_base_url = getattr(settings, "RTWBB_FRONTEND_APP_BASE_URL")
         if rtwbb_app_base_url:
             # Override context current site
@@ -49,6 +41,18 @@ class AccountAdapter(DefaultAccountAdapter):
         context["campaign_entry_enabled_phase_date_to"] = campaign.entry_enabled_end()
         context["campaign_campaign_type_web"] = campaign.campaign_type.web
         context["campaign_contact_email"] = campaign.contact_email
+        return context
+
+    def get_email_confirmation_url(self, request, emailconfirmation):
+        if hasattr(settings, "ACCOUNT_EMAIL_CONFIRMATION_URL"):
+            key = emailconfirmation.key
+            email = emailconfirmation.email_address.email
+            return f"{settings.ACCOUNT_EMAIL_CONFIRMATION_URL}?{urlencode({'key': key, 'email': email})}"
+        else:
+            return super().get_email_confirmation_url(request, emailconfirmation)
+
+    def render_mail(self, template_prefix, email, context, headers=None):
+        context = self.get_email_context(context, email)
         return super().render_mail(template_prefix, email, context, headers)
 
     def format_email_subject(self, subject):
@@ -59,11 +63,7 @@ class AccountAdapter(DefaultAccountAdapter):
 
     def send_mail(self, template_prefix, email, context):
         lang = self.request.LANGUAGE_CODE
-        context["email"] = email
-        rtwbb_app_base_url = getattr(settings, "RTWBB_FRONTEND_APP_BASE_URL")
-        if rtwbb_app_base_url:
-            # Override context current site
-            context["current_site"] = self.get_current_site_class(rtwbb_app_base_url)
+        context = self.get_email_context(context, email)
 
         if template_prefix in (
             "account/email/email_confirmation_signup",
@@ -95,13 +95,13 @@ class AccountAdapter(DefaultAccountAdapter):
         txt_subject = Template(template_txt_subject.content).render(django_context)
 
         message = EmailMultiAlternatives(
-            subject=txt_subject,
+            subject=self.format_email_subject(txt_subject),
             body=txt_body,
             from_email=self.request.campaign.campaign_type.contact_email,
             to=[email],
         )
         message.attach_alternative(html_body, "text/html")
-        sent = message.send()
+        message.send()
 
 
 class UserPasswordResetSerializer(PasswordResetSerializer):
