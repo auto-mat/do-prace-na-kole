@@ -1,0 +1,12 @@
+{# templates/admin/dbtemplates/template/change_form.html #}
+{% extends "admin/change_form.html" %}
+
+{% block object-tools-items %}
+  {{ block.super }}
+  {% if original %}
+    <li>
+      <a href="{% url 'admin:dbtemplates_template_preview' original.pk %}"
+         target="_blank">Preview</a>
+    </li>
+  {% endif %}
+{% endblock %}

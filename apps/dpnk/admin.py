@@ -35,13 +35,11 @@ from adminfilters.filters import (
     RelatedFieldCheckBoxFilter,
     RelatedFieldComboFilter,
 )
-
 from adminsortable2.admin import SortableAdminMixin, SortableInlineAdminMixin
-
 from advanced_filters.admin import AdminAdvancedFiltersMixin
-
 from avatar.templatetags.avatar_tags import avatar
-
+from dbtemplates.models import Template as DbTemplate
+from dbtemplates.admin import TemplateAdmin
 
 from django import forms
 from django.contrib import admin, messages
@@ -50,7 +48,7 @@ from django.contrib.auth.forms import UserChangeForm
 from django.contrib.sessions.models import Session
 from django.db.models import Count, Sum, TextField, JSONField
 from django.forms import Textarea
-from django.shortcuts import redirect
+from django.shortcuts import redirect, get_object_or_404, render
 from django.urls import reverse
 from django.utils.html import format_html, format_html_join
 from django.utils.safestring import mark_safe
@@ -1919,3 +1917,27 @@ class TeamDiplomaFieldAdmin(PdfSandwichFieldAdmin):
 @admin.register(models.CompanyType)
 class CompanyTypeAdmin(admin.ModelAdmin):
     pass
+
+
+admin.site.unregister(DbTemplate)
+
+
+@admin.register(DbTemplate)
+class TemplateAdmin(TemplateAdmin):
+    change_form_template = "admin/dbtemplates/template/change_form.html"
+
+    def get_urls(self):
+        from django.urls import path
+
+        return [
+            path(
+                "<path:object_id>/preview/",
+                self.admin_site.admin_view(self.preview_view),
+                name="dbtemplates_template_preview",
+            ),
+            *super().get_urls(),
+        ]
+
+    def preview_view(self, request, object_id):
+        obj = get_object_or_404(DbTemplate, pk=object_id)
+        return render(request, obj.name, {})
