@@ -25,6 +25,8 @@ from django.template.loader import get_template
 
 import html2text
 
+from dbtemplates.models import Template as DbTemplate
+
 from . import util
 
 
@@ -324,6 +326,12 @@ def campaign_mail(
     }
     context.update(extra_context)
     template = get_template("email/" + template_path % language)
+
+    if "dbtemplates" in template.origin.loader.__module__:
+        db_template = DbTemplate.objects.get(name="email/" + template_path % language)
+        if not db_template.send:
+            return
+
     message = template.render(context)
 
     # Uncoment this to check to generate email files in dpnk-test-messages
