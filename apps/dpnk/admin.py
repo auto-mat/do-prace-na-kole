@@ -1943,4 +1943,4 @@ class TemplateAdmin(TemplateAdmin):
 
     def preview_view(self, request, object_id):
         obj = get_object_or_404(DbTemplate, pk=object_id)
-        return render(request, obj.name, {})
+        return render(request, obj.name, obj.template_preview_context_variables)
