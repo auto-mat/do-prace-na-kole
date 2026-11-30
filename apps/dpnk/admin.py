@@ -1925,6 +1925,9 @@ admin.site.unregister(DbTemplate)
 @admin.register(DbTemplate)
 class TemplateAdmin(TemplateAdmin):
     change_form_template = "admin/dbtemplates/template/change_form.html"
+    formfield_overrides = {
+        JSONField: {"widget": JSONEditorWidget},
+    }
 
     def get_urls(self):
         from django.urls import path
