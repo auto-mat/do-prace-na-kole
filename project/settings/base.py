@@ -409,7 +409,6 @@ INSTALLED_APPS = [
     "adminactions",
     "massadmin",
     "advanced_filters",
-    "email_log",
     "djcelery_email",
     "django_celery_beat",
     "dj_fiobank_payments",
