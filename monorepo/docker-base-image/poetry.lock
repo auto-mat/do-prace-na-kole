@@ -1734,7 +1734,7 @@ django-appconf = ">=0.4"
 type = "git"
 url = "https://github.com/auto-mat/django-dbtemplates.git"
 reference = "automat-custom-changes"
-resolved_reference = "160ed8421c2ab538cca820110287d29d1179eecc"
+resolved_reference = "5ce7552e04d8ad29771f47959a5f59a004c30a80"
 
 [[package]]
 name = "django-debug-toolbar"
