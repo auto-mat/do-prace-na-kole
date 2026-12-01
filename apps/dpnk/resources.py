@@ -3,6 +3,7 @@ import types
 from django.db.models import Sum
 from django.utils.translation import gettext_lazy as _
 
+from dbtemplates.models import Template as DbTemplate
 from import_export import fields, resources
 from import_export.fields import Field
 
@@ -477,3 +478,8 @@ class CompetitionResultResource(resources.ModelResource):
 class AdminCompetitionResultResource(CompetitionResultResource):
     def __init__(self):
         return super().__init__(include_personal_info=True)
+
+
+class DbTemplateResource(resources.ModelResource):
+    class Meta:
+        model = DbTemplate
