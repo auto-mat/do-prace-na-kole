@@ -1923,7 +1923,7 @@ admin.site.unregister(DbTemplate)
 
 
 @admin.register(DbTemplate)
-class TemplateAdmin(TemplateAdmin):
+class TemplateAdmin(ImportExportMixin, TemplateAdmin):
     change_form_template = "admin/dbtemplates/template/change_form.html"
     formfield_overrides = {
         JSONField: {"widget": JSONEditorWidget},
