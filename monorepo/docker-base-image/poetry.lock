@@ -2112,6 +2112,18 @@ files = [
 ]
 
 [[package]]
+name = "django-json-widget"
+version = "2.2.0"
+description = "Django json widget is an alternative widget that makes it easy to edit the jsonfield field of django."
+optional = false
+python-versions = "*"
+groups = ["main"]
+files = [
+    {file = "django_json_widget-2.2.0-py2.py3-none-any.whl", hash = "sha256:0e8f54c1a18c3ac33720c2fd3a3a884fc5b881a87cc34c57f21a9beef5f42035"},
+    {file = "django_json_widget-2.2.0.tar.gz", hash = "sha256:2a98dd61264854de39870807d1f6a8cef20e483b7f387f20d65852ca33a7cf74"},
+]
+
+[[package]]
 name = "django-leaflet"
 version = "0.34.0"
 description = "A Django map widget using Leaflet"
@@ -7684,4 +7696,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "642363dfab26f0a307d42ef42b18672e441015212d42c7dcac3dc1b8a94c6482"
+content-hash = "2966958d6da58e141b7eb46ef0533ea117ad9deca1b1c36a2e6fde2cb480f501"
